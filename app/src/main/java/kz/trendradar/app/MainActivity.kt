@@ -21,8 +21,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val container = (application as TrendRadarApp).container
         setContent {
-            val mode by container.settings.theme.collectAsStateWithLifecycle()
-            val dark = when (mode) {
+            val appearance by container.settings.appearance.collectAsStateWithLifecycle()
+            val dark = when (appearance.mode) {
                 ThemeMode.SYSTEM -> isSystemInDarkTheme()
                 ThemeMode.LIGHT -> false
                 ThemeMode.DARK -> true
@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity() {
                 val style = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            TrendRadarTheme(dark) { TrendRadarRoot(container) }
+            TrendRadarTheme(dark, appearance.palette, appearance.pureBlack) { TrendRadarRoot(container) }
         }
     }
 }

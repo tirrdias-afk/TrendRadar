@@ -70,4 +70,19 @@
     <string name="sort_points">По очкам</string>
     <string name="sort_newest">Новые</string>
     <string name="saved_search_hint">Поиск по названию или заметке</string>
+    <string name="palette">Цветовая тема</string>
+    <string name="palette_emerald">Изумруд</string>
+    <string name="palette_ocean">Океан</string>
+    <string name="palette_violet">Фиалка</string>
+    <string name="palette_sunset">Закат</string>
+    <string name="palette_rose">Роза</string>
+    <string name="pure_black">Чисто чёрный фон</string>
+    <string name="pure_black_hint">В тёмном режиме. Экономит заряд на AMOLED</string>
+    <string name="share">Поделиться</string>
+    <string name="digest">Ежедневный дайджест</string>
+    <string name="digest_switch">Утреннее уведомление</string>
+    <string name="digest_hint">Около 9:00 топ-5 записей за сутки</string>
+    <string name="digest_now">Показать сейчас</string>
+    <string name="digest_title">Топ-5 на сегодня</string>
+    <string name="digest_denied">Нет разрешения на уведомления. Его можно включить в настройках телефона.</string>
 </resources>

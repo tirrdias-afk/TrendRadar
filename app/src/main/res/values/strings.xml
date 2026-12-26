@@ -70,4 +70,19 @@
     <string name="sort_points">Ұпайы көп</string>
     <string name="sort_newest">Жаңасы</string>
     <string name="saved_search_hint">Тақырып немесе жазба бойынша іздеу</string>
+    <string name="palette">Түс темасы</string>
+    <string name="palette_emerald">Зүмрәт</string>
+    <string name="palette_ocean">Мұхит</string>
+    <string name="palette_violet">Күлгін</string>
+    <string name="palette_sunset">Шапақ</string>
+    <string name="palette_rose">Раушан</string>
+    <string name="pure_black">Таза қара фон</string>
+    <string name="pure_black_hint">Қараңғы режимде. AMOLED экранда қуат үнемдейді</string>
+    <string name="share">Бөлісу</string>
+    <string name="digest">Күнделікті дайджест</string>
+    <string name="digest_switch">Таңғы хабарлама</string>
+    <string name="digest_hint">Сағат 9 шамасында тәуліктің топ-5 жазбасы</string>
+    <string name="digest_now">Қазір көрсету</string>
+    <string name="digest_title">Бүгінгі топ-5</string>
+    <string name="digest_denied">Хабарламаға рұқсат берілмеді. Оны телефон баптауларынан қосуға болады.</string>
 </resources>

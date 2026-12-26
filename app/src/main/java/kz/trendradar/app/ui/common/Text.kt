@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import kz.trendradar.app.R
+import kz.trendradar.app.data.Palette
 import kz.trendradar.app.domain.AppError
 import kz.trendradar.app.domain.Category
 import kz.trendradar.app.domain.FeedSort
@@ -25,6 +26,16 @@ val FeedSort.label: Int
         FeedSort.RANK -> R.string.sort_rank
         FeedSort.POINTS -> R.string.sort_points
         FeedSort.NEWEST -> R.string.sort_newest
+    }
+
+@get:StringRes
+val Palette.label: Int
+    get() = when (this) {
+        Palette.EMERALD -> R.string.palette_emerald
+        Palette.OCEAN -> R.string.palette_ocean
+        Palette.VIOLET -> R.string.palette_violet
+        Palette.SUNSET -> R.string.palette_sunset
+        Palette.ROSE -> R.string.palette_rose
     }
 
 @get:StringRes

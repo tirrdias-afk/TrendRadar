@@ -1,6 +1,10 @@
 package kz.trendradar.app.ui.common
 
-import androidx.compose.foundation.clickable
+import kz.trendradar.app.ui.theme.color
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -48,39 +52,40 @@ val ContentMaxWidth = 680.dp
 
 @Composable
 fun StoryRowItem(story: Story, onOpen: () -> Unit, onToggleSaved: () -> Unit, modifier: Modifier = Modifier) {
-    Row(
+    Surface(
+        onClick = onOpen,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(20.dp),
         modifier = modifier
             .widthIn(max = ContentMaxWidth)
             .fillMaxWidth()
-            .clickable(onClick = onOpen)
-            .padding(start = 20.dp, end = 8.dp, top = 14.dp, bottom = 14.dp),
-        verticalAlignment = Alignment.Top,
+            .padding(horizontal = 12.dp, vertical = 5.dp),
     ) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.padding(start = 16.dp, end = 4.dp, bottom = 14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                CategoryLabel(story, Modifier.weight(1f))
+                SaveButton(story.isSaved, onToggleSaved)
+            }
             Text(
                 text = story.title,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = if (story.isRead) FontWeight.Normal else FontWeight.SemiBold,
-            )
-            Text(
-                text = listOfNotNull(stringResource(story.category.label), story.domain).joinToString(" · "),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(top = 4.dp),
+                modifier = Modifier.padding(end = 12.dp),
             )
             Text(
                 text = storyMeta(story),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 8.dp, end = 12.dp),
             )
             if (story.note.isNotBlank()) {
                 Surface(
-                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    color = MaterialTheme.colorScheme.primaryContainer,
                     shape = MaterialTheme.shapes.small,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = 10.dp, end = 12.dp),
                 ) {
                     Text(
-                        story.note,
+                        story.note.trim(),
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 3,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -88,7 +93,31 @@ fun StoryRowItem(story: Story, onOpen: () -> Unit, onToggleSaved: () -> Unit, mo
                 }
             }
         }
-        SaveButton(story.isSaved, onToggleSaved)
+    }
+}
+
+/** Бағыттың түсті белгісі және сайт атауы. */
+@Composable
+fun CategoryLabel(story: Story, modifier: Modifier = Modifier) {
+    val color = story.category.color()
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(8.dp).background(color, CircleShape))
+        Text(
+            stringResource(story.category.label),
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.SemiBold,
+            color = color,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+        story.domain?.let {
+            Text(
+                " · $it",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

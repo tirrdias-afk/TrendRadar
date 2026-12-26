@@ -1,5 +1,6 @@
 package kz.trendradar.app.ui.detail
 
+import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,10 +60,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kz.trendradar.app.R
 import kz.trendradar.app.domain.Comment
 import kz.trendradar.app.domain.Story
+import kz.trendradar.app.ui.common.CategoryLabel
 import kz.trendradar.app.ui.common.ContentMaxWidth
 import kz.trendradar.app.ui.common.LoadingState
-import kz.trendradar.app.ui.common.SaveButton
 import kz.trendradar.app.ui.common.label
+import kz.trendradar.app.ui.common.SaveButton
 import kz.trendradar.app.ui.common.storyMeta
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -77,7 +79,12 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onToggleSaved: 
                 navigationIcon = {
                     IconButton(onBack) { Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back)) }
                 },
-                actions = { if (story != null) SaveButton(story.isSaved) { onToggleSaved(story) } },
+                actions = {
+                    if (story != null) {
+                        ShareButton(story)
+                        SaveButton(story.isSaved) { onToggleSaved(story) }
+                    }
+                },
             )
         },
     ) { padding ->
@@ -97,6 +104,20 @@ fun DetailScreen(viewModel: DetailViewModel, onBack: () -> Unit, onToggleSaved: 
     }
 }
 
+/** Тақырып пен сілтемені мессенджерге немесе басқа қолданбаға жібереді. */
+@Composable
+private fun ShareButton(story: Story) {
+    val context = LocalContext.current
+    IconButton({
+        val send = Intent(Intent.ACTION_SEND)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, "${story.title}\n${story.url ?: story.discussionUrl}")
+        context.startActivity(Intent.createChooser(send, null))
+    }) {
+        Icon(painterResource(R.drawable.ic_share), stringResource(R.string.share))
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StoryHeader(story: Story, onRead: (Boolean) -> Unit, onNote: (String) -> Unit) {
@@ -111,11 +132,7 @@ private fun StoryHeader(story: Story, onRead: (Boolean) -> Unit, onNote: (String
         }
     }
     Column(Modifier.widthIn(max = ContentMaxWidth).fillMaxWidth().padding(horizontal = 20.dp)) {
-        Text(
-            listOfNotNull(stringResource(story.category.label), story.domain).joinToString(" · "),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.primary,
-        )
+        CategoryLabel(story)
         Text(story.title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(vertical = 6.dp))
         Text(
             "${story.author} · ${storyMeta(story)}",

@@ -8,21 +8,51 @@ import kotlinx.coroutines.flow.asStateFlow
 
 enum class ThemeMode { SYSTEM, LIGHT, DARK }
 
-/** Тілді AppCompat сақтайды, сондықтан мұнда тек көрініс режимі бар. */
+enum class Palette { EMERALD, OCEAN, VIOLET, SUNSET, ROSE }
+
+data class Appearance(
+    val mode: ThemeMode = ThemeMode.SYSTEM,
+    val palette: Palette = Palette.EMERALD,
+    val pureBlack: Boolean = false,
+)
+
+/** Тілді AppCompat сақтайды, сондықтан мұнда тек көрініс пен дайджест бар. */
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
-    private val _theme = MutableStateFlow(
-        ThemeMode.entries.firstOrNull { it.name == prefs.getString(KEY_THEME, null) } ?: ThemeMode.SYSTEM
+    private val _appearance = MutableStateFlow(
+        Appearance(
+            mode = read(KEY_MODE, ThemeMode.SYSTEM),
+            palette = read(KEY_PALETTE, Palette.EMERALD),
+            pureBlack = prefs.getBoolean(KEY_BLACK, false),
+        )
     )
-    val theme: StateFlow<ThemeMode> = _theme.asStateFlow()
+    val appearance: StateFlow<Appearance> = _appearance.asStateFlow()
 
-    fun setTheme(mode: ThemeMode) {
-        prefs.edit { putString(KEY_THEME, mode.name) }
-        _theme.value = mode
+    private val _digest = MutableStateFlow(prefs.getBoolean(KEY_DIGEST, false))
+    val digest: StateFlow<Boolean> = _digest.asStateFlow()
+
+    fun setAppearance(value: Appearance) {
+        prefs.edit {
+            putString(KEY_MODE, value.mode.name)
+            putString(KEY_PALETTE, value.palette.name)
+            putBoolean(KEY_BLACK, value.pureBlack)
+        }
+        _appearance.value = value
     }
 
+    fun setDigest(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_DIGEST, enabled) }
+        _digest.value = enabled
+    }
+
+    private inline fun <reified T : Enum<T>> read(key: String, default: T): T =
+        enumValues<T>().firstOrNull { it.name == prefs.getString(key, null) } ?: default
+
     private companion object {
-        const val KEY_THEME = "theme"
+        const val KEY_MODE = "theme"
+        const val KEY_PALETTE = "palette"
+        const val KEY_BLACK = "pure_black"
+        const val KEY_DIGEST = "digest"
     }
 }
