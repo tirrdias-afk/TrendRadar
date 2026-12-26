@@ -85,4 +85,19 @@
     <string name="digest_now">Қазір көрсету</string>
     <string name="digest_title">Бүгінгі топ-5</string>
     <string name="digest_denied">Хабарламаға рұқсат берілмеді. Оны телефон баптауларынан қосуға болады.</string>
+    <string name="region_europe">Еуропа</string>
+    <string name="region_asia">Азия</string>
+    <string name="region_middle_east_africa">Таяу Шығыс және Африка</string>
+    <string name="region_north_america">Солтүстік Америка</string>
+    <string name="region_latin_america">Латын Америкасы</string>
+    <string name="region_oceania">Океания</string>
+    <string name="globe_title">Әлемде не болып жатыр</string>
+    <string name="globe_enter">Лентаға өту</string>
+    <string name="globe_open">Ғаламшар</string>
+    <string name="globe_description">Айналатын ғаламшар. Таңдалған аймақ: %1$s</string>
+    <string name="globe_summary">%1$s: екі аптада %2$d танымал жазба, көбіне «%3$s» туралы.</string>
+    <string name="globe_count">%1$s: екі аптада %2$d танымал жазба.</string>
+    <string name="globe_none">%1$s: екі аптада HackerNews-те танымал жазба болмады.</string>
+    <string name="globe_setting">Кіргенде ғаламшарды көрсету</string>
+    <string name="globe_setting_hint">Өшірсеңіз, қосымша бірден лентадан ашылады</string>
 </resources>

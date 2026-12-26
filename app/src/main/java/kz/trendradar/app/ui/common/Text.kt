@@ -8,6 +8,7 @@ import kz.trendradar.app.data.Palette
 import kz.trendradar.app.domain.AppError
 import kz.trendradar.app.domain.Category
 import kz.trendradar.app.domain.FeedSort
+import kz.trendradar.app.domain.Region
 
 @get:StringRes
 val Category.label: Int
@@ -36,6 +37,17 @@ val Palette.label: Int
         Palette.VIOLET -> R.string.palette_violet
         Palette.SUNSET -> R.string.palette_sunset
         Palette.ROSE -> R.string.palette_rose
+    }
+
+@get:StringRes
+val Region.label: Int
+    get() = when (this) {
+        Region.EUROPE -> R.string.region_europe
+        Region.ASIA -> R.string.region_asia
+        Region.MIDDLE_EAST_AFRICA -> R.string.region_middle_east_africa
+        Region.NORTH_AMERICA -> R.string.region_north_america
+        Region.LATIN_AMERICA -> R.string.region_latin_america
+        Region.OCEANIA -> R.string.region_oceania
     }
 
 @get:StringRes

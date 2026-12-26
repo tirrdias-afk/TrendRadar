@@ -15,9 +15,11 @@ import kz.trendradar.app.data.remote.HnSearchApi
 import kz.trendradar.app.domain.AppError
 import kz.trendradar.app.domain.Comment
 import kz.trendradar.app.domain.Outcome
+import kz.trendradar.app.domain.RegionBrief
 import kz.trendradar.app.domain.Story
 import kz.trendradar.app.domain.Trend
 import kz.trendradar.app.domain.TrendCalculator
+import kz.trendradar.app.domain.WorldBrief
 import retrofit2.HttpException
 import java.io.IOException
 import java.io.InterruptedIOException
@@ -50,6 +52,9 @@ class StoryRepository(
         val stories = rows.map { row -> row.toStory().let { it.copy(isSaved = it.id in ids) } }
         TrendReport(TrendCalculator.calculate(stories, fetchedAt ?: 0), fetchedAt)
     }
+
+    /** Ғаламшар экранына: радар жүктеген жазбалардың құрлықтар бойынша қорытындысы. */
+    val world: Flow<List<RegionBrief>> = dao.observeTrendStories().map { rows -> WorldBrief.build(rows.map { it.toStory() }) }
 
     fun story(id: Long): Flow<Story?> = dao.observeStory(id).map { it?.toStory() }
 

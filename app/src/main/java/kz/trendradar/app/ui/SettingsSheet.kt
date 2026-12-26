@@ -90,6 +90,9 @@ fun SettingsSheet(settings: Settings, onDismiss: () -> Unit) {
                 settings.setAppearance(appearance.copy(pureBlack = it))
             }
 
+            val showGlobe by settings.showGlobe.collectAsStateWithLifecycle()
+            SwitchRow(stringResource(R.string.globe_setting), stringResource(R.string.globe_setting_hint), showGlobe, settings::setShowGlobe)
+
             Title(stringResource(R.string.language))
             Segments(
                 options = listOf("Қазақша", "Русский"),

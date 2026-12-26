@@ -85,4 +85,19 @@
     <string name="digest_now">Показать сейчас</string>
     <string name="digest_title">Топ-5 на сегодня</string>
     <string name="digest_denied">Нет разрешения на уведомления. Его можно включить в настройках телефона.</string>
+    <string name="region_europe">Европа</string>
+    <string name="region_asia">Азия</string>
+    <string name="region_middle_east_africa">Ближний Восток и Африка</string>
+    <string name="region_north_america">Северная Америка</string>
+    <string name="region_latin_america">Латинская Америка</string>
+    <string name="region_oceania">Океания</string>
+    <string name="globe_title">Что происходит в мире</string>
+    <string name="globe_enter">Перейти в ленту</string>
+    <string name="globe_open">Глобус</string>
+    <string name="globe_description">Вращающийся глобус. Выбран регион: %1$s</string>
+    <string name="globe_summary">%1$s: популярных записей за две недели: %2$d, чаще всего на тему «%3$s».</string>
+    <string name="globe_count">%1$s: популярных записей за две недели: %2$d.</string>
+    <string name="globe_none">%1$s: за две недели на HackerNews не было популярных записей.</string>
+    <string name="globe_setting">Показывать глобус при входе</string>
+    <string name="globe_setting_hint">Если выключить, приложение откроется сразу с ленты</string>
 </resources>

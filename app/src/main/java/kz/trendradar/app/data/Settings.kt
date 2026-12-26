@@ -41,6 +41,14 @@ class Settings(context: Context) {
         _appearance.value = value
     }
 
+    private val _showGlobe = MutableStateFlow(prefs.getBoolean(KEY_GLOBE, true))
+    val showGlobe: StateFlow<Boolean> = _showGlobe.asStateFlow()
+
+    fun setShowGlobe(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_GLOBE, enabled) }
+        _showGlobe.value = enabled
+    }
+
     fun setDigest(enabled: Boolean) {
         prefs.edit { putBoolean(KEY_DIGEST, enabled) }
         _digest.value = enabled
@@ -53,6 +61,7 @@ class Settings(context: Context) {
         const val KEY_MODE = "theme"
         const val KEY_PALETTE = "palette"
         const val KEY_BLACK = "pure_black"
+        const val KEY_GLOBE = "show_globe"
         const val KEY_DIGEST = "digest"
     }
 }

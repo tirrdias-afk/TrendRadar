@@ -37,7 +37,6 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -53,6 +52,8 @@ import kz.trendradar.app.ui.detail.DetailScreen
 import kz.trendradar.app.ui.detail.DetailViewModel
 import kz.trendradar.app.ui.feed.FeedScreen
 import kz.trendradar.app.ui.feed.FeedViewModel
+import kz.trendradar.app.ui.globe.GlobeScreen
+import kz.trendradar.app.ui.globe.GlobeViewModel
 import kz.trendradar.app.ui.radar.RadarScreen
 import kz.trendradar.app.ui.radar.RadarViewModel
 import kz.trendradar.app.ui.saved.SavedScreen
@@ -65,6 +66,7 @@ private enum class Tab(val route: String, val label: Int, val icon: Int) {
 }
 
 private const val DETAIL = "story/{id}"
+private const val GLOBE = "globe"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,9 +92,16 @@ fun TrendRadarRoot(container: AppContainer) {
 
     // Көлденең телефонда биіктік аз: жоғарғы және төменгі жолақ орнына бүйірлік мәзір қолданылады.
     val useRail = LocalConfiguration.current.screenHeightDp < 480
+    // Бастапқы экран бір рет таңдалады: баптау өзгерсе, келесі ашылғанда күшіне енеді.
+    val startRoute = rememberSaveable { if (container.settings.showGlobe.value) GLOBE else Tab.FEED.route }
+    val enterFeed: () -> Unit = {
+        if (!navController.popBackStack(Tab.FEED.route, inclusive = false)) {
+            navController.navigate(Tab.FEED.route) { popUpTo(GLOBE) { inclusive = true } }
+        }
+    }
     val selectTab: (Tab) -> Unit = { tab ->
         navController.navigate(tab.route) {
-            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
+            popUpTo(Tab.FEED.route) { saveState = true }
             launchSingleTop = true
             restoreState = true
         }
@@ -103,6 +112,11 @@ fun TrendRadarRoot(container: AppContainer) {
             if (currentTab != null && !useRail) {
                 CenterAlignedTopAppBar(
                     title = { Text(stringResource(R.string.app_name)) },
+                    navigationIcon = {
+                        IconButton({ navController.navigate(GLOBE) { launchSingleTop = true } }) {
+                            Icon(painterResource(R.drawable.ic_globe), stringResource(R.string.globe_open))
+                        }
+                    },
                     actions = {
                         IconButton({ showSettings = true }) {
                             Icon(painterResource(R.drawable.ic_tune), stringResource(R.string.settings))
@@ -131,7 +145,10 @@ fun TrendRadarRoot(container: AppContainer) {
         val tabModifier = Modifier.padding(padding).consumeWindowInsets(padding)
         val rail: (@Composable () -> Unit)? =
             if (useRail) ({ SideMenu(currentTab, selectTab) { showSettings = true } }) else null
-        NavHost(navController, startDestination = Tab.FEED.route) {
+        NavHost(navController, startDestination = startRoute) {
+            composable(GLOBE) {
+                GlobeScreen(viewModel { GlobeViewModel(repository) }, openStory, enterFeed)
+            }
             composable(Tab.FEED.route) {
                 TabContent(tabModifier, rail) { FeedScreen(viewModel { FeedViewModel(repository) }, openStory, toggleSaved) }
             }
